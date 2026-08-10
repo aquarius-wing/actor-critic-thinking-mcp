@@ -5,6 +5,8 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
+  ListPromptsRequestSchema,
+  ListResourcesRequestSchema,
   Tool,
 } from "@modelcontextprotocol/sdk/types.js";
 // Fixed chalk import for ESM
@@ -227,6 +229,14 @@ const thinkingServer = new ActorCriticThinkingServer();
 
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: [ACTOR_CRITIC_THINKING_TOOL],
+}));
+
+server.setRequestHandler(ListPromptsRequestSchema, async () => ({
+  prompts: [],
+}));
+
+server.setRequestHandler(ListResourcesRequestSchema, async () => ({
+  resources: [],
 }));
 
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
